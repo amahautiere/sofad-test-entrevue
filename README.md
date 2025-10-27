@@ -1,4 +1,46 @@
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+Laravel Breeze (Vue) — Calendrier simple
+=======================================
+
+Ce projet est une base Laravel + Breeze (Vue) modifiée pour offrir un petit calendrier où chaque utilisateur peut créer ses évènements.
+
+Fonctionnalités
+- Vue mensuelle avec les évènements du mois
+- Création d’un évènement (titre, description, date/heure, toute la journée, couleur)
+- Evènements liés à l’utilisateur connecté
+
+Prérequis
+- PHP >= 8.2 avec extensions: fileinfo, pdo_sqlite, sqlite3
+- Composer
+- Node.js (LTS) et npm
+
+Démarrage rapide
+1. Installer les dépendances
+	- `composer install`
+	- `npm install`
+2. Copier l’environnement et générer la clé
+	- `cp .env.example .env` (Windows PowerShell: `copy .env.example .env`)
+	- `php artisan key:generate`
+3. Base de données SQLite
+	- `New-Item -ItemType Directory -Path .\database -Force`
+	- `New-Item -ItemType File -Path .\database\database.sqlite -Force`
+4. Lancer les migrations
+	- `php artisan migrate`
+5. Lancer en développement (2 terminaux)
+	- Backend: `php artisan serve` → http://127.0.0.1:8000
+	- Frontend: `npm run dev`
+6. Ouvrir http://127.0.0.1:8000 et se connecter/créer un compte, puis aller sur /calendar
+
+Notes Vite/HMR
+Le fichier `vite.config.js` est configuré pour fonctionner en local. Si vous venez de phpsandbox, assurez‑vous que `SUBDOMAIN`/`NOTEBOOK_HOST` ne perturbent pas le HMR.
+
+Structure modifiée
+- Migration `events` (database/migrations/*create_events_table.php)
+- Modèle `App\Models\Event`
+- Contrôleur `App\Http\Controllers\EventController`
+- Requêtes `StoreEventRequest` / `UpdateEventRequest`
+- Routes `/calendar` + API JSON `/events`
+- Page Inertia Vue: `resources/js/Pages/Events/Calendar.vue`
 
 <p align="center">
 <a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>

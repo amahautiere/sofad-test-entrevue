@@ -4,12 +4,17 @@ import vue from "@vitejs/plugin-vue";
 
 export default defineConfig(({ mode }) => {
     const env = loadEnv(mode, process.cwd(), "");
+    const hmrHost =
+        env.SUBDOMAIN && env.NOTEBOOK_HOST
+            ? `${env.SUBDOMAIN}-5173.${env.NOTEBOOK_HOST}`
+            : "localhost";
+
     return {
         server: {
             hmr: {
-                protocol: "wss",
-                host: `${env.SUBDOMAIN}-5173.${env.NOTEBOOK_HOST}`,
-                clientPort: 443,
+                protocol: env.SUBDOMAIN && env.NOTEBOOK_HOST ? "wss" : "ws",
+                host: hmrHost,
+                clientPort: env.SUBDOMAIN && env.NOTEBOOK_HOST ? 443 : 5173,
             },
         },
         plugins: [
